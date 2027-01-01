@@ -1,8 +1,11 @@
 # Business Card Designer
 
+[![Checks](https://github.com/jdc724/business-card-designer/actions/workflows/checks.yml/badge.svg)](https://github.com/jdc724/business-card-designer/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2340b0)](LICENSE)
 
 Design business cards for yourself or a whole team, and download accessible, print-ready PDFs.
+
+**[Open the designer](https://jdc724.github.io/business-card-designer/)** or read the [guide](https://jdc724.github.io/business-card-designer/guide/).
 
 ![The designer. The front and back of a nurse's card are above eight fronts and five backs to choose from, with fields for her details beside them.](assets/img/screenshot-card.png)
 
@@ -19,7 +22,7 @@ Design business cards for yourself or a whole team, and download accessible, pri
 | --- | --- |
 | ![Six matching cards made from a list of staff](assets/img/screenshot-team.png) | ![The brand page, with fields for a name, logo and colors beside sample cards](assets/img/screenshot-brand.png) |
 
-Brand files from [OG Image Builder](https://github.com/jdc724/og-image-builder) work here too.
+Brand files from [OG Image Builder](https://jdc724.github.io/og-image-builder/) work here too.
 
 ## Run it
 
@@ -64,7 +67,7 @@ scripts/guide.mjs       The guide
 
 ## Accessibility
 
-**The site** targets WCAG 2.1 AA. Every page and layout is tested with [axe-core](https://github.com/dequelabs/axe-core) at desktop and phone widths, in light and dark themes. Automated tests can't find every barrier, so please report any you meet.
+**The site** targets WCAG 2.1 AA. Every page and layout is tested with [axe-core](https://github.com/dequelabs/axe-core) at desktop and phone widths, in light and dark themes. Automated tests can't find every barrier, so please [report any you meet](https://github.com/jdc724/business-card-designer/issues/new/choose).
 
 **The PDFs** target PDF/UA-1. Eighteen samples are tested with [veraPDF](https://verapdf.org/) on every change, covering every layout, font and pattern. [PAC](https://pac.pdf-accessibility.org/en) runs only on Windows, so it isn't part of the automated tests. These samples haven't been opened in PAC yet.
 

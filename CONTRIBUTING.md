@@ -1,6 +1,6 @@
 # Contributing
 
-Corrections and ideas are welcome. You don't need to write code: open an issue and describe the change. Leave out real names and contact details.
+Corrections and ideas are welcome. You don't need to write code: [open an issue](https://github.com/jdc724/business-card-designer/issues/new/choose) and describe the change. Leave out real names and contact details.
 
 ## Build and test
 
