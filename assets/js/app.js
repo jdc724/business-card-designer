@@ -37,6 +37,23 @@ const later = (work, ms) => {
     timer = setTimeout(work, ms, ...args);
   };
 };
+/** Saves right away, so that closing the page doesn't lose the last change. Saves never overlap. */
+const saver = (work) => {
+  let busy = false;
+  let again = false;
+  return async () => {
+    if (busy) return void (again = true);
+    busy = true;
+    try {
+      do {
+        again = false;
+        await work();
+      } while (again);
+    } finally {
+      busy = false;
+    }
+  };
+};
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 let brand = { ...BRAND };
@@ -287,7 +304,7 @@ const thumbnails = later(() => {
     }
 }, 120);
 
-const keep = later(async () => {
+const keep = saver(async () => {
   card.saved = Date.now();
   const ok = await store.set(`card:${card.id}`, card);
   await store.set('current', card.id);
@@ -295,7 +312,7 @@ const keep = later(async () => {
     keep.warned = true;
     say('This browser is not saving your work. Download your card and a backup before you leave.');
   }
-}, 400);
+});
 const redraw = () =>
   refresh().catch((error) => {
     $('get-err').textContent = error.message;
@@ -481,7 +498,7 @@ async function showSamples() {
     notes.push('Your accent is hard to read as text on the background, so it is used only for shapes there.');
   $('color-note').textContent = notes.join(' ');
 }
-const keepBrand = later(() => store.set('brand', brand), 300);
+const keepBrand = saver(() => store.set('brand', brand));
 function brandChanged() {
   showSamples();
   keepBrand();

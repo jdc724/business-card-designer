@@ -273,9 +273,12 @@ try {
   await page.waitForFunction((n) => document.querySelectorAll('#saved li').length >= n + 1, count);
   await page.click('header a[href="#brand"]');
   assert.equal(await page.inputValue('#b-name'), 'Test Health', 'the backup brings back the brand');
+  // a reload right after typing must not lose the change
+  await page.fill('#b-name', 'Test Health 2');
+  await page.waitForTimeout(100);
   await page.reload();
   await page.waitForSelector('html[data-ready]');
-  assert.equal(await page.inputValue('#b-name'), 'Test Health', 'work is kept after a reload');
+  assert.equal(await page.inputValue('#b-name'), 'Test Health 2', 'work is kept after a reload');
 
   /* every layout and back at every size, with short, long, accented, right-to-left and unspaced words */
   const bad = await page.evaluate(
