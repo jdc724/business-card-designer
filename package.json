@@ -1,0 +1,32 @@
+{
+  "name": "business-card-designer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Design business cards and export accessible, print-ready PDFs",
+  "homepage": "https://jdc724.github.io/business-card-designer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jdc724/business-card-designer.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/build.mjs --check && node scripts/validate.mjs",
+    "test": "node scripts/test.mjs",
+    "samples": "node scripts/samples.mjs",
+    "images": "node scripts/images.mjs",
+    "links": "node scripts/check-links.mjs",
+    "format": "prettier --write \"assets/js/*.js\" assets/css scripts"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "jsqr": "^1.4.0",
+    "playwright": "^1.63.0",
+    "prettier": "^3.10.3"
+  }
+}

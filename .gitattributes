@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.woff2 binary
+*.ttf binary
+assets/vendor/* linguist-vendored
+guide/*.html linguist-generated
+sitemap.xml linguist-generated
